@@ -26,7 +26,7 @@
   "homepage": "https://pwrdrvr.github.io/dynamodb-session-store/",
   "scripts": {
     "build": "tsc --build tsconfig.json && echo 'examples/\n*.tsbuildinfo\n*.spec.*\n*.d.ts.map' > dist/.npmignore",
-    "build:docs": "typedoc src/index.ts",
+    "build:docs": "typedoc src/index.ts && node scripts/docs-seo.mjs",
     "example:cross-account": "TABLE_ARN=${TABLE_ARN:-dynamodb-session-store-test} TABLE_ROLE_ARN=${TABLE_ROLE_ARN:-you-will-have-to-set-this} PORT=${PORT:-3001} ts-node -r tsconfig-paths/register examples/cross-account.ts",
     "example:express": "TABLE_NAME=${TABLE_NAME:-dynamodb-session-store-test} PORT=${PORT:-3001} ts-node -r tsconfig-paths/register examples/express.ts",
     "example:other": "TABLE_NAME=${TABLE_NAME:-connect-dynamodb-test} PORT=${PORT:-3001} ts-node -r tsconfig-paths/register examples/other.ts",
